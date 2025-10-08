@@ -1,0 +1,49 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<NetCoreMVCLap7.Models.Book>
+@{
+    ViewData["Title"] = "Book List";
+}
+<h1>Book List</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Create New Book</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>BookId</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Release</th>
+            <th>Picture</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Bookid</td>
+                <td>@item.Title</td>
+                <td>@item.Author</td>
+                <td>@String.Format("{0:N0} đ", item.Price)</td>
+                <td>@item.Release?.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.Picture))
+                    {
+                        <img src="@item.Picture" width="60" height="80" />
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Bookid" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.Bookid" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.Bookid" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
